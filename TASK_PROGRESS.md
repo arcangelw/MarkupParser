@@ -185,18 +185,25 @@
 - [ ] **task-3-4**: 编写单元测试（覆盖率 ≥ 90%）
   - ✅ 更新现有测试以适配 libxml2 SAX 实现
   - ✅ 空 HTML 测试通过
-  - ✅ 修复内存管理问题（使用 htmlCreatePushParserCtxt 和 htmlCtxtUseOptions，参考 Swift 稳定实现）
-  - ⚠️ 简单标签测试失败：解析没有成功创建 Document（可能是 SAX 回调逻辑问题）
+  - ✅ 添加详细调试日志
+  - ⚠️ 简单标签测试崩溃：在 `htmlFreeParserCtxt` 时崩溃（疑似 libxml2 内存管理问题）
   - ⏳ 属性解析测试
   - ⏳ 嵌套标签测试
   - ⏳ 错误恢复测试
   - ⏳ 标签处理器集成测试
   - ⏳ 配置系统集成测试
   
-  **当前状态**：
-  - ✅ 使用 `htmlCreatePushParserCtxt` 和 `htmlCtxtUseOptions`（参考 Swift 稳定实现）
-  - ✅ 内存管理问题已解决（测试不再崩溃）
-  - ⚠️ 解析逻辑需要调试：SAX 回调可能没有被正确调用，或者元素栈管理有问题
+  **当前状态（2025-01-XX）**：
+  - ✅ 使用 `htmlCreateMemoryParserCtxt` 和 `htmlParseDocument`（最简设计）
+  - ✅ SAX 回调正常执行（已通过调试日志确认）
+  - ✅ 栈操作逻辑正常
+  - ⚠️ **崩溃问题**：在 `htmlFreeParserCtxt` 时崩溃，疑似 libxml2 内部内存管理问题
+  - **调试日志显示**：
+    - onStartElement, onCharacters, onEndElement 回调正常
+    - 栈大小变化正常
+    - tempRoot 正确更新
+    - 在释放解析上下文时崩溃
+  - **下一步**：需要进一步调试 libxml2 的内存管理，或考虑使用更安全的 API
 
 - [ ] **task-3-3**: 通过配置文件管理标签映射（禁止硬编码）
   - ⏳ 自闭合标签列表通过配置系统管理
