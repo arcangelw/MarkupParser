@@ -88,15 +88,45 @@
 
 ## 阶段二：插件系统框架（C++）
 
+### ✅ 已完成
+
+- [x] **task-2-1**: 设计插件接口
+  - ✅ ParserPlugin.hpp - 解析器插件接口
+  - ✅ SerializerPlugin.hpp - 序列化器插件接口
+  - ✅ TagHandlerPlugin.hpp - 标签处理器插件接口
+  - ✅ 完整注释覆盖
+
+- [x] **task-2-2**: 实现 PluginRegistry（线程安全）
+  - ✅ PluginRegistry.hpp - 插件注册表定义
+  - ✅ PluginRegistry.cpp - 插件注册表实现
+  - ✅ 使用 std::shared_mutex 实现读写锁
+  - ✅ 读操作使用共享锁，写操作使用独占锁
+  - ✅ 单例模式实现
+
+- [x] **task-2-3**: 实现插件加载/卸载机制
+  - ✅ 支持解析器插件注册/卸载
+  - ✅ 支持序列化器插件注册/卸载
+  - ✅ 支持标签处理器插件注册/卸载
+  - ✅ 支持标签处理器优先级排序
+
+- [x] **task-2-5**: 编写单元测试（覆盖率 ≥ 95%）
+  - ✅ 11 个单元测试全部通过
+  - ✅ PluginRegistryTests: 8 个测试 ✅
+  - ✅ ParserPluginTests: 1 个测试 ✅
+  - ✅ SerializerPluginTests: 1 个测试 ✅
+  - ✅ TagHandlerPluginTests: 1 个测试 ✅
+  - ✅ 测试结果：**11/11 通过** ✅
+
+- [x] **task-2-7**: Git Commit（模块完成提交）
+  - ✅ Git Commit: `ae2c609` - 插件系统框架完整实现并通过测试
+  - ✅ 单个 commit 包含完整功能（实现、测试）
+  - ✅ 11/11 测试通过
+  - ✅ 功能完整性验证通过
+
 ### ⏳ 待开始
 
-- [ ] **task-2-1**: 设计插件接口
-- [ ] **task-2-2**: 实现 PluginRegistry（线程安全）
-- [ ] **task-2-3**: 实现插件加载/卸载机制
-- [ ] **task-2-4**: 实现配置文件解析
-- [ ] **task-2-5**: 编写单元测试
+- [ ] **task-2-4**: 实现配置文件解析（JSON/YAML）
 - [ ] **task-2-6**: 更新文档
-- [ ] **task-2-7**: Git Commit
 
 ---
 
