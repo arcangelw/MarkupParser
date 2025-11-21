@@ -1,0 +1,54 @@
+# 构建产物
+build/
+dist/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# MkDocs
+site/
+.cache/
+
+# 测试
+*.gcov
+*.gcda
+*.gcno
+coverage/
+*.profdata
+
+# 日志
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+
+# Bazel
+bazel-*
+

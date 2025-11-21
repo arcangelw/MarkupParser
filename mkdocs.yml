@@ -1,0 +1,105 @@
+site_name: MarkupParser 文档
+site_description: MarkupParser 项目完整文档
+site_author: 夜随风雨(arcangelw)
+site_url: https://arcangelw.github.io/MarkupParser/
+
+# 仓库信息
+repo_name: MarkupParser
+repo_url: https://github.com/arcangelw/MarkupParser
+edit_uri: edit/main/docs/
+
+# 版权信息
+copyright: Copyright &copy; 2025 夜随风雨(arcangelw)
+
+# 主题配置
+theme:
+  name: material
+  palette:
+    # 浅色主题
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    # 深色主题
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.annotate
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+# 插件配置
+plugins:
+  - search:
+      lang: ['zh', 'en']
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+      fallback_to_build_date: true
+
+# Markdown 扩展
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+# 导航结构
+nav:
+  - 首页: index.md
+  - 快速开始: getting-started.md
+  - 架构设计:
+    - 概述: architecture/overview.md
+    - 核心架构: architecture/core.md
+    - Swift 平台: architecture/swift.md
+  - 开发指南:
+    - 开发规范: development/guide.md
+    - API 设计: development/api-design.md
+    - Swift Concurrency: development/swift-concurrency.md
+  - API 参考:
+    - C++ API: api/cpp.md
+    - Swift API: api/swift.md
+  - 更新日志: changelog.md
+
+# 额外配置
+extra:
+  version:
+    provider: mike
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/arcangelw/MarkupParser
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX  # 如果需要 Google Analytics
+
