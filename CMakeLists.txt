@@ -35,17 +35,24 @@ add_library(markup_parser_core
     Core/DocumentModel/src/Attribute.cpp
     Core/DocumentModel/src/Style.cpp
     Core/DocumentModel/src/Serialization.cpp
+    Core/DocumentModel/src/JSONSerializer.cpp
 )
 
 target_include_directories(markup_parser_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/DocumentModel/include
 )
 
-# 配置系统库（待实现）
-# add_library(markup_parser_config
-#     Core/Config/src/ConfigManager.cpp
-#     Core/Config/src/ConfigParser.cpp
-# )
+# 配置系统库
+add_library(markup_parser_config
+    Core/Config/src/ConfigManager.cpp
+    Core/Config/src/ConfigParser.cpp
+)
+
+target_include_directories(markup_parser_config PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Config/include
+)
+
+target_link_libraries(markup_parser_config PUBLIC markup_parser_core)
 
 # 线程安全工具库（待实现）
 # add_library(markup_parser_threading
@@ -92,6 +99,7 @@ add_executable(test_document_model
     Tests/Core/DocumentModel/NodeTests.cpp
     Tests/Core/DocumentModel/AttributeTests.cpp
     Tests/Core/DocumentModel/StyleTests.cpp
+    Tests/Core/DocumentModel/SerializationTests.cpp
 )
 
 target_link_libraries(test_document_model
@@ -118,6 +126,20 @@ target_link_libraries(test_plugin_system
 )
 
 add_test(NAME PluginSystemTests COMMAND test_plugin_system)
+
+# 配置系统测试
+add_executable(test_config
+    Tests/Core/Config/ConfigManagerTests.cpp
+)
+
+target_link_libraries(test_config
+    markup_parser_core
+    markup_parser_config
+    GTest::gtest
+    GTest::gtest_main
+)
+
+add_test(NAME ConfigTests COMMAND test_config)
 
 # 安装规则
 install(TARGETS 
