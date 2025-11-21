@@ -53,13 +53,21 @@ target_include_directories(markup_parser_core PUBLIC
 #     Core/Threading/src/ThreadLocal.cpp
 # )
 
-# 插件系统库（待实现）
-# add_library(markup_parser_plugin_system
-#     Core/PluginSystem/src/PluginRegistry.cpp
-#     Core/PluginSystem/src/ParserPlugin.cpp
-#     Core/PluginSystem/src/SerializerPlugin.cpp
-#     Core/PluginSystem/src/TagHandlerPlugin.cpp
-# )
+# 插件系统库
+add_library(markup_parser_plugin_system
+    Core/PluginSystem/src/PluginRegistry.cpp
+    Core/PluginSystem/src/ParserPlugin.cpp
+    Core/PluginSystem/src/SerializerPlugin.cpp
+    Core/PluginSystem/src/TagHandlerPlugin.cpp
+)
+
+target_include_directories(markup_parser_plugin_system PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/PluginSystem/include
+)
+
+target_link_libraries(markup_parser_plugin_system PUBLIC
+    markup_parser_core
+)
 
 # 测试框架（Google Test）
 enable_testing()
@@ -93,6 +101,23 @@ target_link_libraries(test_document_model
 )
 
 add_test(NAME DocumentModelTests COMMAND test_document_model)
+
+# 插件系统测试
+add_executable(test_plugin_system
+    Tests/Core/PluginSystem/PluginRegistryTests.cpp
+    Tests/Core/PluginSystem/ParserPluginTests.cpp
+    Tests/Core/PluginSystem/SerializerPluginTests.cpp
+    Tests/Core/PluginSystem/TagHandlerPluginTests.cpp
+)
+
+target_link_libraries(test_plugin_system
+    markup_parser_core
+    markup_parser_plugin_system
+    GTest::gtest
+    GTest::gtest_main
+)
+
+add_test(NAME PluginSystemTests COMMAND test_plugin_system)
 
 # 安装规则
 install(TARGETS 
