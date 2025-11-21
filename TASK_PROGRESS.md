@@ -73,10 +73,24 @@
   - ✅ StyleTests: 5 个测试
   - ✅ 测试结果：**25/25 通过** ✅
 
+### ✅ 已完成
+
+- [x] **task-1-7**: 实现序列化/反序列化（具体实现）
+  - ✅ JSONSerializer.hpp/cpp - JSON 序列化器实现
+  - ✅ JSONDeserializer - JSON 反序列化器实现
+  - ✅ 支持格式化输出
+  - ✅ 支持 JSON 字符串转义
+  - ✅ 6 个序列化测试全部通过 ✅
+
+- [x] **task-1-8**: 实现配置系统（JSON/YAML 解析，禁止硬编码）
+  - ✅ ConfigManager.hpp/cpp - 配置管理器（线程安全）
+  - ✅ ConfigParser.hpp/cpp - 配置文件解析器
+  - ✅ 支持 JSON/YAML 文件加载
+  - ✅ 支持各种类型配置值获取
+  - ✅ 10 个配置系统测试全部通过 ✅
+
 ### ⏳ 待开始
 
-- [ ] **task-1-7**: 实现序列化/反序列化（具体实现）
-- [ ] **task-1-8**: 实现配置系统（JSON/YAML 解析，禁止硬编码）
 - [ ] **task-1-10**: 更新文档（API 文档、使用示例）
 - [x] **task-1-11**: Git Commit（模块完成提交）
   - ✅ Git Commit: `ddc4cd4` - Document Model 完整实现并通过测试
@@ -123,9 +137,15 @@
   - ✅ 11/11 测试通过
   - ✅ 功能完整性验证通过
 
+### ✅ 已完成
+
+- [x] **task-2-4**: 实现配置文件解析（JSON/YAML）
+  - ✅ 与 task-1-8 合并实现
+  - ✅ ConfigParser 支持 JSON/YAML 解析
+  - ✅ 10 个配置系统测试全部通过 ✅
+
 ### ⏳ 待开始
 
-- [ ] **task-2-4**: 实现配置文件解析（JSON/YAML）
 - [ ] **task-2-6**: 更新文档
 
 ---
