@@ -310,6 +310,10 @@ public:
 
 ### 5.1 HTML 解析器插件
 
+HTML 解析器插件基于 **libxml2 SAX 解析器**实现，提供高性能的 HTML 解析能力。
+
+#### 5.1.1 接口设计
+
 ```cpp
 namespace markup_parser::parsing {
 
@@ -324,9 +328,95 @@ public:
         const std::string& html,
         const std::map<std::string, std::string>& options = {}
     ) override;
+    
+private:
+    // SAX 回调函数（静态，用于 libxml2）
+    static void onStartElement(void* context, const xmlChar* name, const xmlChar** attrs);
+    static void onEndElement(void* context, const xmlChar* name);
+    static void onCharacters(void* context, const xmlChar* chars, int length);
+    static void onCDataBlock(void* context, const xmlChar* cdata, int length);
+    static void onComment(void* context, const xmlChar* comment);
+    static void onError(void* context, const char* format, ...);
+    static void onWarning(void* context, const char* format, ...);
+    
+    // 解析上下文（用于在 SAX 回调中构建 Document Model）
+    struct ParseContext {
+        std::stack<std::shared_ptr<core::Element>> elementStack;
+        std::shared_ptr<core::Element> tempRoot;
+        std::string currentText;
+        bool hasError = false;
+        std::string errorMessage;
+    };
+    
+    // 辅助方法
+    std::vector<core::Attribute> parseAttributes(const xmlChar** attrs) const;
+    std::shared_ptr<core::Element> handleStartTag(
+        const std::string& tagName,
+        const std::vector<core::Attribute>& attributes
+    ) const;
+    void handleEndTag(
+        const std::string& tagName,
+        ParseContext& context
+    ) const;
 };
 
 }
+```
+
+#### 5.1.2 实现策略
+
+1. **使用 libxml2 SAX 解析器**
+   - 集成 libxml2 库（通过 CMake/Bazel）
+   - 使用 `htmlSAXHandler` 结构体注册回调函数
+   - 使用 `htmlCreateMemoryParserCtxt` 创建解析上下文
+   - 使用 `htmlParseDocument` 执行解析
+
+2. **SAX 回调中构建 Document Model**
+   - `onStartElement`: 创建 Element 节点，推入栈
+   - `onEndElement`: 从栈中弹出 Element 节点
+   - `onCharacters`: 创建 Text 节点，添加到当前 Element
+   - `onCDataBlock`: 处理 CDATA 区块
+   - `onComment`: 处理 HTML 注释（可选）
+
+3. **集成标签处理器插件**
+   - 在 `handleStartTag` 中查找标签处理器插件
+   - 使用 `PluginRegistry::findTagHandlers` 查找处理器
+   - 如果找到处理器，使用处理器创建 Element
+
+4. **配置系统集成**
+   - 解析选项通过 `ConfigManager` 加载（禁止硬编码）
+   - 标签映射通过配置文件管理
+   - 自闭合标签列表通过配置系统管理
+
+5. **错误处理**
+   - 使用 `onError` 和 `onWarning` 回调收集错误信息
+   - 解析失败时返回 `nullptr` 或空 Document
+
+#### 5.1.3 性能优势
+
+- **高性能**: libxml2 是高度优化的 C 库，性能通常比手写解析器快 2-4 倍
+- **流式处理**: SAX 模式内存占用小，适合大文件
+- **错误恢复**: 自动处理格式错误的 HTML（如未闭合标签）
+- **标准兼容**: 符合 W3C HTML5 规范
+
+#### 5.1.4 依赖管理
+
+```cmake
+# CMakeLists.txt
+find_package(LibXml2 REQUIRED)
+target_link_libraries(markup_parser_html_parser PUBLIC LibXml2::LibXml2)
+target_include_directories(markup_parser_html_parser PUBLIC ${LIBXML2_INCLUDE_DIR})
+```
+
+```python
+# BUILD (Bazel)
+cc_library(
+    name = "html_parser",
+    deps = [
+        "@libxml2//:libxml2",
+        # ...
+    ],
+)
 ```
 
 ### 5.2 Markdown 解析器插件

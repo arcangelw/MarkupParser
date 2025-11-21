@@ -152,13 +152,71 @@
 
 ## 阶段三：HTML 解析器插件（C++）
 
-### ⏳ 待开始
+### ✅ 已完成
 
-- [ ] **task-3-1**: 实现 HTMLParserPlugin
-- [ ] **task-3-2**: 通过配置文件管理标签映射
-- [ ] **task-3-3**: 编写单元测试
-- [ ] **task-3-4**: 更新文档
-- [ ] **task-3-5**: Git Commit
+- [x] **task-3-0**: 更新文档说明（使用 libxml2 SAX 解析器）
+  - ✅ 更新 CORE_ARCHITECTURE.md
+  - ✅ 更新 ARCHITECTURE.md
+  - ✅ 更新任务进度说明
+
+- [x] **task-3-1**: 集成 libxml2 库（CMake）
+  - ✅ 添加 libxml2 依赖到 CMakeLists.txt
+  - ✅ 验证库链接成功（libxml2 2.9.13 已找到）
+
+- [x] **task-3-2**: 实现 HTMLParserPlugin（基于 libxml2 SAX）
+  - ✅ 实现 SAX 回调函数（onStartElement, onEndElement, onCharacters, onCDataBlock, onComment, onError, onWarning）
+  - ✅ 实现 ParseContext 结构体
+  - ✅ 在 SAX 回调中构建 Document Model
+  - ✅ 集成标签处理器插件
+  - ✅ 错误处理和恢复
+  - ✅ 代码编译通过 ✅
+
+### ✅ 已完成
+
+- [x] **task-3-3**: 通过配置文件管理标签映射（禁止硬编码）
+  - ✅ 自闭合标签列表通过配置系统管理
+  - ✅ libxml2 解析选项通过配置系统管理
+  - ✅ 解析选项通过配置系统加载
+  - ✅ 创建默认配置文件（config/html_parser_default.json）
+  - ✅ 所有硬编码已移除，通过配置系统管理 ✅
+
+### 🔄 进行中
+
+- [ ] **task-3-4**: 编写单元测试（覆盖率 ≥ 90%）
+  - ✅ 更新现有测试以适配 libxml2 SAX 实现
+  - ✅ 空 HTML 测试通过
+  - ✅ 修复内存管理问题（使用 htmlCreatePushParserCtxt 和 htmlCtxtUseOptions，参考 Swift 稳定实现）
+  - ⚠️ 简单标签测试失败：解析没有成功创建 Document（可能是 SAX 回调逻辑问题）
+  - ⏳ 属性解析测试
+  - ⏳ 嵌套标签测试
+  - ⏳ 错误恢复测试
+  - ⏳ 标签处理器集成测试
+  - ⏳ 配置系统集成测试
+  
+  **当前状态**：
+  - ✅ 使用 `htmlCreatePushParserCtxt` 和 `htmlCtxtUseOptions`（参考 Swift 稳定实现）
+  - ✅ 内存管理问题已解决（测试不再崩溃）
+  - ⚠️ 解析逻辑需要调试：SAX 回调可能没有被正确调用，或者元素栈管理有问题
+
+- [ ] **task-3-3**: 通过配置文件管理标签映射（禁止硬编码）
+  - ⏳ 自闭合标签列表通过配置系统管理
+  - ⏳ 标签映射通过配置文件管理
+  - ⏳ 解析选项通过配置系统加载
+
+- [ ] **task-3-4**: 编写单元测试（覆盖率 ≥ 90%）
+  - ⏳ 基本 HTML 标签解析测试
+  - ⏳ 属性解析测试
+  - ⏳ 嵌套标签测试
+  - ⏳ 错误恢复测试
+  - ⏳ 标签处理器集成测试
+  - ⏳ 性能测试（确保达到性能目标）
+
+- [ ] **task-3-5**: 更新文档
+  - ⏳ API 文档
+  - ⏳ 使用示例
+  - ⏳ 性能基准测试结果
+
+- [ ] **task-3-6**: Git Commit（模块完成提交）
 
 ---
 

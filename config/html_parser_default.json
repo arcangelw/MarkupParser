@@ -1,0 +1,26 @@
+{
+  "parser": {
+    "html": {
+      "recover": "true",
+      "ignore_whitespace": "true",
+      "case_sensitive": "false",
+      "wrapper_tag": "body",
+      "self_closing_tags": "br,hr,img,input,meta,link,area,base,col,embed,source,track,wbr",
+      "temp_root_tag": "__root__",
+      "error_recovery": {
+        "enabled": "true",
+        "auto_close_tags": "true",
+        "ignore_errors": "false"
+      },
+      "libxml2_options": {
+        "HTML_PARSE_RECOVER": "true",
+        "HTML_PARSE_NOERROR": "true",
+        "HTML_PARSE_NOWARNING": "true",
+        "HTML_PARSE_NONET": "true",
+        "HTML_PARSE_NOIMPLIED": "false",
+        "HTML_PARSE_COMPACT": "false"
+      }
+    }
+  }
+}
+

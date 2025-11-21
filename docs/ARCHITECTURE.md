@@ -8,7 +8,8 @@
 
 **版本**: 1.0.0  
 **日期**: 2025  
-**作者**: 夜随风雨(arcangelw)
+**作者**: 夜随风雨(arcangelw)  
+**最后更新**: 2025-01-XX - 更新 HTML 解析器设计，使用 libxml2 SAX 解析器
 
 ---
 
@@ -520,12 +521,59 @@ public:
 }
 ```
 
-### 5.2 实现策略
+### 5.2 实现策略（基于 libxml2 SAX）
 
-- 使用 libxml2 的 SAX 解析器
-- 在 SAX 回调中构建 Document Model
-- 流式处理，避免大内存占用
-- **标签映射通过配置文件管理，禁止硬编码**
+#### 5.2.1 核心实现
+
+1. **集成 libxml2 SAX 解析器**
+   - 使用 `htmlSAXHandler` 结构体注册回调函数
+   - 使用 `htmlCreateMemoryParserCtxt` 创建解析上下文
+   - 使用 `htmlParseDocument` 执行解析
+   - 支持 HTML5 错误恢复和自动修复
+
+2. **SAX 回调实现**
+   - `startElement`: 创建 Element 节点，查找标签处理器插件，推入栈
+   - `endElement`: 从栈中弹出 Element 节点，调用标签处理器的结束处理
+   - `characters`: 创建 Text 节点，添加到当前 Element
+   - `cdataBlock`: 处理 CDATA 区块
+   - `comment`: 处理 HTML 注释（可选）
+   - `error`/`warning`: 收集错误信息
+
+3. **Document Model 构建**
+   - 使用临时根元素收集所有顶级节点
+   - 在 SAX 回调中实时构建 Document Model
+   - 解析完成后，从临时根元素提取子节点创建 Document
+
+4. **标签处理器集成**
+   - 在 `startElement` 回调中查找标签处理器插件
+   - 使用 `PluginRegistry::findTagHandlers` 查找处理器
+   - 如果找到处理器，使用处理器创建 Element（禁止硬编码）
+
+5. **配置系统集成**
+   - 解析选项通过 `ConfigManager` 加载（禁止硬编码）
+   - 标签映射通过配置文件管理
+   - 自闭合标签列表通过配置系统管理
+   - 所有常量、映射关系均通过配置系统管理
+
+#### 5.2.2 性能优化
+
+- **流式处理**: SAX 模式内存占用小，适合大文件（100KB+）
+- **零拷贝**: 尽可能使用 `string_view` 或指针，避免字符串拷贝
+- **对象池**: 对于频繁创建的对象（如 Attribute），可以使用对象池
+- **延迟计算**: 样式计算、属性解析等可以延迟到需要时
+
+#### 5.2.3 错误处理
+
+- 使用 libxml2 的错误恢复机制
+- 收集解析错误和警告信息
+- 解析失败时返回 `nullptr` 或空 Document
+- 提供详细的错误信息（通过配置系统管理错误消息格式）
+
+#### 5.2.4 依赖管理
+
+- **CMake**: 使用 `find_package(LibXml2 REQUIRED)`
+- **Bazel**: 使用 `@libxml2//:libxml2` 依赖
+- **Swift Package Manager**: 通过系统库链接 libxml2
 
 ---
 

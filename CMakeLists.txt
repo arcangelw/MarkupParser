@@ -24,6 +24,7 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/PluginSystem/include
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Config/include
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Threading/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/HTMLParser/include
 )
 
 # 核心库：Document Model
@@ -74,6 +75,26 @@ target_include_directories(markup_parser_plugin_system PUBLIC
 
 target_link_libraries(markup_parser_plugin_system PUBLIC
     markup_parser_core
+)
+
+# 查找 libxml2 库
+find_package(LibXml2 REQUIRED)
+
+# HTML 解析器插件库（基于 libxml2 SAX）
+add_library(markup_parser_html_parser
+    Core/HTMLParser/src/HTMLParserPlugin.cpp
+)
+
+target_include_directories(markup_parser_html_parser PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/HTMLParser/include
+    ${LIBXML2_INCLUDE_DIR}
+)
+
+target_link_libraries(markup_parser_html_parser PUBLIC
+    markup_parser_core
+    markup_parser_config
+    markup_parser_plugin_system
+    LibXml2::LibXml2
 )
 
 # 测试框架（Google Test）
@@ -141,6 +162,22 @@ target_link_libraries(test_config
 
 add_test(NAME ConfigTests COMMAND test_config)
 
+# HTML 解析器测试
+add_executable(test_html_parser
+    Tests/Core/HTMLParser/HTMLParserPluginTests.cpp
+)
+
+target_link_libraries(test_html_parser
+    markup_parser_core
+    markup_parser_config
+    markup_parser_plugin_system
+    markup_parser_html_parser
+    GTest::gtest
+    GTest::gtest_main
+)
+
+add_test(NAME HTMLParserTests COMMAND test_html_parser)
+
 # 安装规则
 install(TARGETS 
     markup_parser_core
@@ -161,5 +198,9 @@ install(DIRECTORY Core/Config/include/
 
 install(DIRECTORY Core/Threading/include/
     DESTINATION include/markup_parser/threading
+)
+
+install(DIRECTORY Core/HTMLParser/include/
+    DESTINATION include/markup_parser/parsing
 )
 
